@@ -1,0 +1,54 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_mantenimiento
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sistema_mantenimiento
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
+
+  ms-reportes:
+    build: ./ms-reportes
+    container_name: ms_reportes
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./ms-reportes:/app
+      - /app/node_modules
+    depends_on:
+      - mysql
+
+  ms-administracion:
+    build: ./ms-administracion
+    container_name: ms_administracion
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./ms-administracion:/app
+      - /app/node_modules
+    depends_on:
+      - mysql
+
+  ms-analitica:
+    build: ./ms-analitica
+    container_name: ms_analitica
+    ports:
+    - "3003:3003"
+    volumes:
+    - ./ms-analitica:/app
+    - /app/node_modules
+    depends_on:
+    - mysql
+
+  ms-auth:
+    build: ./ms-auth
+    container_name: ms_auth
+    ports:
+    - "3004:3004"
+    depends_on:
+    - mysql
