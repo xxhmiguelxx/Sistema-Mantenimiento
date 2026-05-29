@@ -9,7 +9,6 @@ const {
     obtenerReportePorId
 } = require('../controllers/reportes.controller');
 
-// ❌ QUITAR /reportes
 router.get('/', verificarToken, obtenerReportes);
 
 router.post('/', verificarToken, crearReporte);
